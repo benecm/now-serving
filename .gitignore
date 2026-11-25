@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+build/
+exports/
+
+# Secrets
+.env
+steam_appid_secrets/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (keep the shared settings.json committed)
+.claude/settings.local.json
