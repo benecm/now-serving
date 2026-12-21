@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot 4.7.2 (linux editor)
+        run: |
+          curl -sL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Headless import (registers class_name globals)
+        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --quit
+
+      - name: gdUnit4 tests
+        run: GODOT_BIN="$PWD/Godot_v4.7.2-stable_linux.x86_64" bash addons/gdUnit4/runtest.sh -a res://tests
