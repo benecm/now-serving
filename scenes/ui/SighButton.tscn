@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/SighButton.gd" id="1_sigh"]
+
+[node name="SighButton" type="Button"]
+offset_left = -70.0
+offset_top = -30.0
+offset_right = 70.0
+offset_bottom = 30.0
+text = "SIGH"
+script = ExtResource("1_sigh")
+
+[node name="GainPop" type="Label" parent="."]
+offset_left = 40.0
+offset_top = -28.0
+offset_right = 130.0
+offset_bottom = -4.0
+visible = false
+
+[node name="Burst" type="CPUParticles2D" parent="."]
+position = Vector2(70, 30)
+emitting = false
+amount = 8
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
