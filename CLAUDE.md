@@ -32,7 +32,9 @@ This machine (Windows, Godot 4.7.2 via winget): `godot` is not on PATH — use t
 path from `.mcp.json` (`GODOT_PATH`). `runtest.cmd` needs `GODOT_BIN=<godot exe>` or
 `--godot_binary <godot exe>`. After a fresh clone — or after adding any new `class_name`
 script — run a headless editor pass (`--headless --editor --quit`) so global classes are
-registered; without it the test scripts fail to parse.
+registered; without it the test scripts fail to parse. CI has no display, so it cannot use
+`runtest.sh`; it calls `GdUnitCmdTool` directly with `--headless --ignoreHeadlessMode`
+(see `.github/workflows/ci.yml`).
 
 If a command here is wrong for this machine, fix this section in the same PR.
 
