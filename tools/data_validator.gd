@@ -98,7 +98,20 @@ static func problems_for(res: Resource, department_ids: Array[String], npc_ids: 
 		if g.min_now_serving < 0.0:
 			problems.append("min_now_serving is negative")
 		return problems
-	problems.append("unknown content type (not one of the five resource classes)")
+	var eta := res as EtaLine
+	if eta != null:
+		if eta.text.is_empty():
+			problems.append("text is empty")
+		if eta.min_now_serving < 0.0:
+			problems.append("min_now_serving is negative")
+		return problems
+	var bal := res as BalanceData
+	if bal != null:
+		if (bal.click_patience < 0.0 or bal.passive_patience_per_sec < 0.0
+				or bal.base_nps < 0.0 or bal.click_nps_nudge < 0.0):
+			problems.append("negative base number")
+		return problems
+	problems.append("unknown content type (not one of the known resource classes)")
 	return problems
 
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BalanceData" format=3]
+
+[ext_resource type="Script" path="res://resources/BalanceData.gd" id="1_bal01"]
+
+[resource]
+script = ExtResource("1_bal01")
+click_patience = 1.0
+passive_patience_per_sec = 0.5
+base_nps = 0.0001
+click_nps_nudge = 0.05
