@@ -30,9 +30,9 @@ addons/gdUnit4/runtest.sh -a res://tests  # run all tests (Windows: runtest.cmd)
 
 This machine (Windows, Godot 4.7.2 via winget): `godot` is not on PATH — use the console exe
 path from `.mcp.json` (`GODOT_PATH`). `runtest.cmd` needs `GODOT_BIN=<godot exe>` or
-`--godot_binary <godot exe>`. After a fresh clone, run one headless editor pass first
-(`--headless --editor --quit`) so addon `class_name` globals are registered; without it the
-test scripts fail to parse.
+`--godot_binary <godot exe>`. After a fresh clone — or after adding any new `class_name`
+script — run a headless editor pass (`--headless --editor --quit`) so global classes are
+registered; without it the test scripts fail to parse.
 
 If a command here is wrong for this machine, fix this section in the same PR.
 

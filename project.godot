@@ -5,6 +5,14 @@
 config/name="Now Serving 1,000,000"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Audio="*res://autoload/Audio.gd"
+Economy="*res://autoload/Economy.gd"
+EventBus="*res://autoload/EventBus.gd"
+GameState="*res://autoload/GameState.gd"
+SaveSystem="*res://autoload/SaveSystem.gd"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
