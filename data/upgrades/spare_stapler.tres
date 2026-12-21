@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "spare_stapler"
+title = "Spare Stapler (Ministry-Issued)"
+description = "+4% passive Patience. Chained to the desk by regulation."
+cost = 60
+currency = "patience"
+department = "waiting_room"
+effect_type = 2
+magnitude = 0.04
+chance = 0.0
+duration_sec = 0.0
+max_purchases = 1

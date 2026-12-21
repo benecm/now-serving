@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "fake_phone_call"
+title = "Fake Phone Call"
+description = "x3 all gains for 30 seconds. 'Yes, I am the VIP. Both of us.'"
+cost = 400
+currency = "patience"
+department = "waiting_room"
+effect_type = 5
+magnitude = 3.0
+chance = 0.0
+duration_sec = 30.0
+max_purchases = -1

@@ -63,6 +63,14 @@ static func problems_for(res: Resource, department_ids: Array[String], npc_ids: 
 			problems.append("unknown currency '%s'" % u.currency)
 		if not department_ids.has(u.department):
 			problems.append("unknown department '%s'" % u.department)
+		if u.magnitude == 0.0:
+			problems.append("magnitude is zero")
+		if u.effect_type == UpgradeData.EffectType.CLICK_CHANCE_MULT and (u.chance <= 0.0 or u.chance > 1.0):
+			problems.append("click chance must be in (0, 1]")
+		if u.effect_type == UpgradeData.EffectType.TEMP_MULT and u.duration_sec <= 0.0:
+			problems.append("temporary effect needs duration_sec > 0")
+		if u.max_purchases != -1 and u.max_purchases < 1:
+			problems.append("max_purchases must be >= 1 or -1")
 		return problems
 	var e := res as EventData
 	if e != null:
