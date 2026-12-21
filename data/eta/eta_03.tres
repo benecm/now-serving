@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EtaLine" format=3]
+
+[ext_resource type="Script" path="res://resources/EtaLine.gd" id="1_eta3"]
+
+[resource]
+script = ExtResource("1_eta3")
+text = "your grandchildren may witness the serving"
+min_now_serving = 500

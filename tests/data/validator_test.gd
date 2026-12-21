@@ -95,3 +95,39 @@ func test_data_directory_is_not_empty() -> void:
 
 func test_data_directory_has_no_problems() -> void:
 	assert_that(DataValidator.validate_directory()).is_empty()
+
+
+func test_valid_eta_line_has_no_problems() -> void:
+	var l := EtaLine.new()
+	l.text = "do not die"
+	l.min_now_serving = 990000.0
+	assert_that(DataValidator.problems_for(l, NO_IDS, NO_IDS)).is_empty()
+
+
+func test_eta_line_with_empty_text_is_rejected() -> void:
+	var l := EtaLine.new()
+	l.text = ""
+	l.min_now_serving = 0.0
+	assert_that(DataValidator.problems_for(l, NO_IDS, NO_IDS)).is_not_empty()
+
+
+func test_eta_line_with_negative_threshold_is_rejected() -> void:
+	var l := EtaLine.new()
+	l.text = "soon"
+	l.min_now_serving = -1.0
+	assert_that(DataValidator.problems_for(l, NO_IDS, NO_IDS)).is_not_empty()
+
+
+func test_valid_balance_has_no_problems() -> void:
+	var b := BalanceData.new()
+	b.click_patience = 1.0
+	b.passive_patience_per_sec = 0.5
+	b.base_nps = 0.0001
+	b.click_nps_nudge = 0.05
+	assert_that(DataValidator.problems_for(b, NO_IDS, NO_IDS)).is_empty()
+
+
+func test_negative_balance_value_is_rejected() -> void:
+	var b := BalanceData.new()
+	b.base_nps = -0.0001
+	assert_that(DataValidator.problems_for(b, NO_IDS, NO_IDS)).is_not_empty()

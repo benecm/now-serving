@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EtaLine" format=3]
+
+[ext_resource type="Script" path="res://resources/EtaLine.gd" id="1_eta4"]
+
+[resource]
+script = ExtResource("1_eta4")
+text = "the queue ahead of you has formed a union"
+min_now_serving = 5000

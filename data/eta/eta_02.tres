@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EtaLine" format=3]
+
+[ext_resource type="Script" path="res://resources/EtaLine.gd" id="1_eta2"]
+
+[resource]
+script = ExtResource("1_eta2")
+text = "please do not make plans"
+min_now_serving = 100
