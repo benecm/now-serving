@@ -3,6 +3,7 @@
 *.translation
 build/
 exports/
+reports/
 
 # Secrets
 .env
