@@ -5,7 +5,6 @@ extends RefCounted
 ## res://data must load and pass the field checks here; driven by tests/data/validator_test.gd.
 
 const DATA_DIR := "res://data"
-const CURRENCIES: Array[String] = ["patience", "forms", "stamps", "favours", "influence"]
 
 
 static func scan_files() -> Array[String]:
@@ -60,7 +59,7 @@ static func problems_for(res: Resource, department_ids: Array[String], npc_ids: 
 			problems.append("description is empty")
 		if u.cost < 0.0:
 			problems.append("cost is negative")
-		if not CURRENCIES.has(u.currency):
+		if not Economy.CURRENCIES.has(u.currency):
 			problems.append("unknown currency '%s'" % u.currency)
 		if not department_ids.has(u.department):
 			problems.append("unknown department '%s'" % u.department)
