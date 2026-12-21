@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "read_every_poster"
+title = "Read Every Poster"
+description = "One-time boost to the queue rate. You did read them. All 400 words."
+cost = 250
+currency = "patience"
+department = "waiting_room"
+effect_type = 4
+magnitude = 0.0005
+chance = 0.0
+duration_sec = 0.0
+max_purchases = 1

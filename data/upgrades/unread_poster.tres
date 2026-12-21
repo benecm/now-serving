@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "unread_poster"
+title = "Waiting Room Poster (Unread)"
+description = "+8% passive Patience. 'Your patience is our priority.'"
+cost = 140
+currency = "patience"
+department = "waiting_room"
+effect_type = 2
+magnitude = 0.08
+chance = 0.0
+duration_sec = 0.0
+max_purchases = 1

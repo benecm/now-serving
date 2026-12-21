@@ -24,8 +24,23 @@ var balances: Dictionary = {}
 var now_serving: float = 1.0
 var nps_bonus: float = 0.0
 
+## Upgrade runtime state (issue #17) — mutated only by purchase()/spend_currency(); #18 saves it.
+var click_bonus: float = 0.0          ## flat Patience added per click
+var click_mult: float = 1.0           ## multiplier on click gain
+var passive_mult: float = 1.0         ## multiplier on passive Patience
+var auto_clicks_per_sec: float = 0.0  ## whole auto-clicks (each a full sigh) per second
+var cough_chance: float = 0.0         ## CLICK_CHANCE_MULT roll probability (0 = no roll)
+var cough_mult: float = 0.0           ## CLICK_CHANCE_MULT payout multiplier
+var temp_mult: float = 1.0            ## active temporary multiplier on all gains
+var temp_mult_until: float = 0.0      ## _game_time seconds when the temp boost expires
+var purchased: Dictionary = {}        ## upgrade id -> times bought
+
 var balance: BalanceData
 var eta_lines: Array[EtaLine] = []
+
+var _game_time: float = 0.0
+var _auto_click_accum: float = 0.0
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -47,11 +62,36 @@ func add_currency(kind: String, amount: float) -> void:
 	balances[kind] = float(balances.get(kind, 0.0)) + amount
 
 
+## Mirror of add_currency: spends if affordable, returns false (and changes nothing) otherwise.
+func spend_currency(kind: String, amount: float) -> bool:
+	if not CURRENCIES.has(kind):
+		push_warning("Economy.spend_currency: unknown currency '%s'" % kind)
+		return false
+	var have := float(balances.get(kind, 0.0))
+	if have < amount:
+		return false
+	balances[kind] = have - amount
+	return true
+
+
 ## One SIGH: earns Patience and nudges the queue forward a little (DESIGN.md core loop step 1).
 func sigh() -> void:
-	add_currency("patience", balance.click_patience)
-	now_serving += balance.click_nps_nudge
+	add_currency("patience", click_gain())
+	now_serving += balance.click_nps_nudge * _temp_mult()
 	_emit()
+
+
+## What one click earns, after upgrades and the Dramatic Cough gamble.
+func click_gain() -> float:
+	var gain := (balance.click_patience + click_bonus) * click_mult
+	if cough_mult > 0.0 and _rng.randf() < cough_chance:
+		gain *= cough_mult
+	return gain * _temp_mult()
+
+
+## Passive Patience per second, after upgrades.
+func passive_gain_per_sec() -> float:
+	return balance.passive_patience_per_sec * passive_mult * _temp_mult()
 
 
 ## Explicit tick — callable headless with no scene tree (rule 4); _process only drives it in
@@ -59,13 +99,69 @@ func sigh() -> void:
 func tick(delta: float) -> void:
 	if delta <= 0.0:
 		return
-	add_currency("patience", balance.passive_patience_per_sec * delta)
+	_game_time += delta
+	add_currency("patience", passive_gain_per_sec() * delta)
 	now_serving += current_nps() * delta
+	_apply_auto_clicks(delta)
 	_emit()
 
 
+## Auto-clicks accrue fractionally and fire as whole sighs (Tap Foot Impatiently).
+func _apply_auto_clicks(delta: float) -> void:
+	if auto_clicks_per_sec <= 0.0:
+		return
+	_auto_click_accum += auto_clicks_per_sec * delta
+	while _auto_click_accum >= 1.0:
+		_auto_click_accum -= 1.0
+		sigh()
+
+
 func current_nps() -> float:
-	return balance.base_nps + nps_bonus
+	return (balance.base_nps + nps_bonus) * _temp_mult()
+
+
+func _temp_mult() -> float:
+	return temp_mult if _game_time < temp_mult_until else 1.0
+
+
+## --- Upgrades (issue #17) -------------------------------------------------------------
+
+
+func can_afford(up: UpgradeData) -> bool:
+	return float(balances.get(up.currency, 0.0)) >= up.cost
+
+
+func is_maxed(up: UpgradeData) -> bool:
+	return up.max_purchases != -1 and int(purchased.get(up.id, 0)) >= up.max_purchases
+
+
+## Buy flow (DESIGN.md core loop step 3): affordability → spend → apply effect → emit.
+## Returns false (charging nothing) when unaffordable or maxed out.
+func purchase(up: UpgradeData) -> bool:
+	if is_maxed(up) or not spend_currency(up.currency, up.cost):
+		return false
+	purchased[up.id] = int(purchased.get(up.id, 0)) + 1
+	_apply_effect(up)
+	_emit()
+	return true
+
+
+func _apply_effect(up: UpgradeData) -> void:
+	match up.effect_type:
+		UpgradeData.EffectType.CLICK_ADD:
+			click_bonus += up.magnitude
+		UpgradeData.EffectType.CLICK_CHANCE_MULT:
+			cough_chance = up.chance
+			cough_mult = up.magnitude
+		UpgradeData.EffectType.PASSIVE_MULT:
+			passive_mult += up.magnitude
+		UpgradeData.EffectType.AUTO_CLICK:
+			auto_clicks_per_sec += up.magnitude
+		UpgradeData.EffectType.ONE_TIME_NPS:
+			nps_bonus += up.magnitude
+		UpgradeData.EffectType.TEMP_MULT:
+			temp_mult = up.magnitude
+			temp_mult_until = _game_time + up.duration_sec
 
 
 func eta_seconds() -> float:

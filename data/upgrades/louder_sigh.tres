@@ -10,3 +10,6 @@ description = "+1 Patience per click."
 cost = 15.0
 currency = "patience"
 department = "waiting_room"
+effect_type = 0
+magnitude = 1.0
+max_purchases = 1

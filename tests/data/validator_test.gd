@@ -13,6 +13,9 @@ func _valid_upgrade() -> UpgradeData:
 	u.cost = 15.0
 	u.currency = "patience"
 	u.department = "waiting_room"
+	u.effect_type = UpgradeData.EffectType.CLICK_ADD
+	u.magnitude = 1.0
+	u.max_purchases = 1
 	return u
 
 
@@ -41,6 +44,38 @@ func test_upgrade_with_unknown_currency_is_rejected() -> void:
 func test_upgrade_with_unknown_department_is_rejected() -> void:
 	var u := _valid_upgrade()
 	assert_that(DataValidator.problems_for(u, ["form_office"], NO_IDS)).is_not_empty()
+
+
+func test_upgrade_with_zero_magnitude_is_rejected() -> void:
+	var u := _valid_upgrade()
+	u.magnitude = 0.0
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_not_empty()
+
+
+func test_click_chance_upgrade_with_bad_chance_is_rejected() -> void:
+	var u := _valid_upgrade()
+	u.effect_type = UpgradeData.EffectType.CLICK_CHANCE_MULT
+	u.chance = 1.5
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_not_empty()
+	u.chance = 0.05
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_empty()
+
+
+func test_temp_upgrade_without_duration_is_rejected() -> void:
+	var u := _valid_upgrade()
+	u.effect_type = UpgradeData.EffectType.TEMP_MULT
+	u.duration_sec = 0.0
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_not_empty()
+	u.duration_sec = 30.0
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_empty()
+
+
+func test_upgrade_with_zero_max_purchases_is_rejected() -> void:
+	var u := _valid_upgrade()
+	u.max_purchases = 0
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_not_empty()
+	u.max_purchases = -1
+	assert_that(DataValidator.problems_for(u, ["waiting_room"], NO_IDS)).is_empty()
 
 
 func test_valid_event_has_no_problems() -> void:

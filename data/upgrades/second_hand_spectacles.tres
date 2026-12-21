@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "second_hand_spectacles"
+title = "Second-Hand Spectacles"
+description = "+15% passive Patience. The previous owner's prescriptions are included."
+cost = 500
+currency = "patience"
+department = "waiting_room"
+effect_type = 2
+magnitude = 0.15
+chance = 0.0
+duration_sec = 0.0
+max_purchases = 1

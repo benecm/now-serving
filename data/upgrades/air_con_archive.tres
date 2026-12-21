@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://resources/UpgradeData.gd" id="1_u8hdi"]
+
+[resource]
+script = ExtResource("1_u8hdi")
+id = "air_con_archive"
+title = "Air Conditioning Set to 'Archive'"
+description = "+12% passive Patience. It is always 18 degrees. The papers require it."
+cost = 320
+currency = "patience"
+department = "waiting_room"
+effect_type = 2
+magnitude = 0.12
+chance = 0.0
+duration_sec = 0.0
+max_purchases = 1
